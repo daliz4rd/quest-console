@@ -1,0 +1,10 @@
+# Python environment (rebuild with: uv venv --python 3.13 && uv pip install -r requirements.txt)
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets never get committed
+.env
