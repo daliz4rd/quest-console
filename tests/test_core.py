@@ -40,5 +40,17 @@ def test_blue_at_resting_to_end_day():
 def test_blue_at_day_complete_ends_day():
     assert next_state("day_complete", "blue") == "end_day"
 
+def test_white_at_day_complete_go_quote_jukebox():
+    assert next_state("day_complete", "white") == "quote_jukebox"
+
 def test_blue_at_level_clear_goes_to_camp():
     assert next_state("level_clear", "blue") == "go_to_camp"
+
+def test_white_at_quote_jukebox_stay_quote_jukebox():
+    assert next_state("quote_jukebox", "white") == "quote_jukebox"
+
+def test_blue_at_quote_jukebox_end_day():
+    assert next_state("quote_jukebox", "blue") == "end_day"
+
+def test_white_at_end_day_end_day():
+    assert next_state ("end_day", "white") == "end_day"

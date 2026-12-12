@@ -32,4 +32,11 @@ def next_state(state, button):
         return "end_day"
     elif state == "day_complete" and button == "blue":
         return "end_day"
-    
+    elif state == "day_complete" and button == "white":
+        return "quote_jukebox"
+    elif state == "quote_jukebox" and button == "white":
+        return "quote_jukebox"
+    elif state == "quote_jukebox" and button == "blue":
+        return "end_day"
+    else:
+        return state
