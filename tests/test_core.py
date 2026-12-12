@@ -9,3 +9,21 @@ def test_blue_on_a_quest_goes_to_camp():
 
 def test_white_at_ready_to_go_back_to_quest():
     assert next_state("ready_to_go", "white") == "quest"
+
+def test_white_at_go_to_camp_to_refocus():
+    assert next_state ("go_to_camp", "white") == "refocus"
+
+def test_white_at_refocus_ask_ready_to_go():
+    assert next_state("refocus", "white") == "ready_to_go"
+
+def test_blue_at_ready_to_go_ask_big_or_tired():
+    assert next_state("ready_to_go", "blue") == "big_or_tired"
+
+def test_blue_at_big_or_tired_go_toresting():
+    assert next_state("big_or_tired", "blue") == "resting"
+
+def test_white_at_resting_to_go_back_to_quest():
+    assert next_state("resting", "white") == "quest"
+
+def test_blue_at_resting_to_end_day():
+    assert next_state("resting", "blue") == "end_day"
