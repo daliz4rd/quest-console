@@ -6,7 +6,7 @@ No hardware here, so every rule can be tested on any computer.
 def next_state(state, button, more_steps=True):
     if state == "flag_post" and button == "white":
         return "level_clear"
-    elif state == "flag_post" and button =="blue":
+    elif state == "flag_post" and button == "blue":
         return "go_to_camp"
     elif state == "level_clear" and button == "blue":
         return "go_to_camp"
@@ -42,5 +42,9 @@ def next_state(state, button, more_steps=True):
         return "flag_post"
     elif state == "level_clear" and button == "white" and not more_steps:
         return "quest_complete"
+    elif state == "flag_post_smaller" and button == "white":
+        return "flag_post"
+    elif state == "flag_post_smaller" and button == "blue":
+        return "go_to_camp"
     else:
         return state
