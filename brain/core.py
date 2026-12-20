@@ -4,9 +4,9 @@ No hardware here, so every rule can be tested on any computer.
 """
 
 def next_state(state, button, more_steps=True):
-    if state == "quest" and button == "white":
+    if state == "flag_post" and button == "white":
         return "level_clear"
-    elif state == "quest" and button =="blue":
+    elif state == "flag_post" and button =="blue":
         return "go_to_camp"
     elif state == "level_clear" and button == "blue":
         return "go_to_camp"
@@ -19,28 +19,28 @@ def next_state(state, button, more_steps=True):
     elif state == "refocus" and button == "blue":
         return "resting"
     elif state == "ready_to_go" and button == "white":
-        return "quest"
+        return "flag_post"
     elif state == "ready_to_go" and button == "blue":
         return "big_or_tired"
     elif state == "big_or_tired" and button == "white":
-        return "quest_smaller"
+        return "flag_post_smaller"
     elif state == "big_or_tired" and button == "blue":
         return "resting"
     elif state == "resting" and button == "white":
-        return "quest"
+        return "flag_post"
     elif state == "resting" and button == "blue":
         return "end_day"
-    elif state == "day_complete" and button == "blue":
+    elif state == "quest_complete" and button == "blue":
         return "end_day"
-    elif state == "day_complete" and button == "white":
+    elif state == "quest_complete" and button == "white":
         return "quote_jukebox"
     elif state == "quote_jukebox" and button == "white":
         return "quote_jukebox"
     elif state == "quote_jukebox" and button == "blue":
         return "end_day"
     elif state == "level_clear" and button == "white" and more_steps:
-        return "quest"
+        return "flag_post"
     elif state == "level_clear" and button == "white" and not more_steps:
-        return "day_complete"
+        return "quest_complete"
     else:
         return state
