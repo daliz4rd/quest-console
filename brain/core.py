@@ -3,7 +3,7 @@
 No hardware here, so every rule can be tested on any computer.
 """
 
-def next_state(state, button):
+def next_state(state, button, more_steps=True):
     if state == "quest" and button == "white":
         return "level_clear"
     elif state == "quest" and button =="blue":
@@ -38,5 +38,9 @@ def next_state(state, button):
         return "quote_jukebox"
     elif state == "quote_jukebox" and button == "blue":
         return "end_day"
+    elif state == "level_clear" and button == "white" and more_steps:
+        return "quest"
+    elif state == "level_clear" and button == "white" and not more_steps:
+        return "day_complete"
     else:
         return state

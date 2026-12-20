@@ -54,3 +54,9 @@ def test_blue_at_quote_jukebox_end_day():
 
 def test_white_at_end_day_end_day():
     assert next_state ("end_day", "white") == "end_day"
+
+def test_white_on_level_clear_and_more_tasks_pending_quest_continues():
+    assert next_state("level_clear", "white", True) == "quest"
+
+def test_white_on_level_clear_all_tasks_done_day_complete():
+    assert next_state("level_clear", "white", False) == "day_complete"
