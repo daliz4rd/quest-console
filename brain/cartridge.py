@@ -13,3 +13,15 @@ def step_is_ok(step):
         return True
     else:
         return False
+
+def split_step(step):
+    top_line = ""
+    bottom_line = ""
+    words = step.split()
+    for word in words:
+        longer = (top_line + " " + word).strip()
+        if len(longer) <= 14 and len(bottom_line) == 0:
+            top_line = longer
+        else:
+            bottom_line = (bottom_line + " " + word).strip()
+    return (top_line, bottom_line)

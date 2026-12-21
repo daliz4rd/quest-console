@@ -1,4 +1,4 @@
-from brain.cartridge import step_is_ok
+from brain.cartridge import step_is_ok, split_step
 
 def test_short_step_is_ok():
     assert step_is_ok("Open the repo") == True
@@ -21,3 +21,6 @@ def test_only_spaces_is_refused():
 
 def test_line_break_is_refused():
     assert step_is_ok("Open the \nrepo") == False
+
+def test_split_keeps_words_in_order():
+    assert split_step("Open the settings on it") == ("Open the", "settings on it")
