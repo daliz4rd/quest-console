@@ -3,11 +3,14 @@
 No hardware here, so every check can be tested on any computer.
 """
 def step_is_ok(step):
+    top_line, bottom_line = split_step(step)
     if("|" in step):
         return False
     elif(not step.isprintable()):
         return False
     elif(len(step.strip())== 0):
+        return False
+    elif(len(bottom_line) > 14):
         return False
     elif(len(step) <= 28):
         return True

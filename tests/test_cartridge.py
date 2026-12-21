@@ -5,7 +5,7 @@ def test_short_step_is_ok():
 
 
 def test_28_letters_is_ok():
-    assert step_is_ok("a" * 28) == True
+    assert step_is_ok("a" * 14 + " " + "b" * 13) == True
 
 def test_29_letters_is_too_long():
     assert step_is_ok("a" * 29) == False
@@ -24,3 +24,6 @@ def test_line_break_is_refused():
 
 def test_split_keeps_words_in_order():
     assert split_step("Open the settings on it") == ("Open the", "settings on it")
+
+def test_bottom_line_over_14_letters():
+    assert step_is_ok("Write a test for level clear") == False
