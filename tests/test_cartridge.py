@@ -1,4 +1,4 @@
-from brain.cartridge import step_is_ok, split_step
+from brain.cartridge import step_is_ok, split_step, read_cartridge
 
 def test_short_step_is_ok():
     assert step_is_ok("Open the repo") == True
@@ -27,3 +27,7 @@ def test_split_keeps_words_in_order():
 
 def test_bottom_line_over_14_letters():
     assert step_is_ok("Write a test for level clear") == False
+
+def test_read_cartridge_gets_the_second_step():
+    cartridge = read_cartridge("tests/example_cartridge.json")
+    assert cartridge["flag_posts"][1]["step"] == "Run the tests"

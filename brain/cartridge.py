@@ -2,6 +2,8 @@
 
 No hardware here, so every check can be tested on any computer.
 """
+import json
+
 def step_is_ok(step):
     top_line, bottom_line = split_step(step)
     if("|" in step):
@@ -28,3 +30,7 @@ def split_step(step):
         else:
             bottom_line = (bottom_line + " " + word).strip()
     return (top_line, bottom_line)
+
+def read_cartridge(path):
+    with open(path) as file:
+        return json.load(file)

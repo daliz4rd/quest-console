@@ -1,0 +1,6 @@
+{
+  "flag_posts": [
+    {"step": "Open the repo"},
+    {"step": "Run the tests", "smaller": "Open terminal"}
+  ]
+}
