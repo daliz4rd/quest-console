@@ -53,5 +53,5 @@ def cartridge_problem(path):
         return ("No cartridge", "Check the PC")
     except json.JSONDecodeError:
         return("Bad cartridge", "Check the PC")
-    if("flag_posts" not in cartridge):
+    if("flag_posts" not in cartridge or len(cartridge["flag_posts"]) == 0):
         return("No flag posts", "Check the PC")

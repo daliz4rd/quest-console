@@ -62,3 +62,7 @@ def test_missing_or_damaged_flag_posts_give_error():
 def test_good_flag_posts_gets_through():
     problem = cartridge_problem("tests/example_cartridge.json")
     assert problem is None
+
+def test_empty_list_of_flag_posts_shows_error():
+    problem = cartridge_problem("tests/empty_cartridge.json")
+    assert problem == ("No flag posts", "Check the PC")
