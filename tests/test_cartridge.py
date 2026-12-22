@@ -50,3 +50,7 @@ def test_good_cartridge_gets_through():
 def test_problem_cartridge_gives_check_pc_message():
     problem = cartridge_problem("tests/no_such_quest.json")
     assert problem == ("No cartridge", "Check the PC")
+
+def test_broken_cartridge_gives_check_pc_message():
+    problem = cartridge_problem("tests/damaged_cartridge.json")
+    assert problem == ("Bad cartridge", "Check the PC")

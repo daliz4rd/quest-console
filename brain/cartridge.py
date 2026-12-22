@@ -51,3 +51,5 @@ def cartridge_problem(path):
         read_cartridge(path)
     except FileNotFoundError:
         return ("No cartridge", "Check the PC")
+    except json.JSONDecodeError:
+        return("Bad cartridge", "Check the PC")
