@@ -5,5 +5,7 @@ No hardware here, so every rule can be tested on any computer.
 
 def flag_posts_cleared(memory_card):
     quest_name = memory_card["loaded"]
+    if(quest_name not in memory_card["cleared"]):
+        return 0
     cleared = memory_card["cleared"][quest_name]
     return cleared
