@@ -48,8 +48,10 @@ def find_broken_flag_post(cartridge):
 
 def cartridge_problem(path):
     try:
-        read_cartridge(path)
+        cartridge = read_cartridge(path)
     except FileNotFoundError:
         return ("No cartridge", "Check the PC")
     except json.JSONDecodeError:
         return("Bad cartridge", "Check the PC")
+    if("flag_posts" not in cartridge):
+        return("No flag posts", "Check the PC")

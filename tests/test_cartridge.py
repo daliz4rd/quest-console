@@ -47,10 +47,18 @@ def test_good_cartridge_gets_through():
     broken_flag_post = find_broken_flag_post(cartridge)
     assert broken_flag_post is None
 
-def test_problem_cartridge_gives_check_pc_message():
+def test_missing_cartridge_gives_check_pc_message():
     problem = cartridge_problem("tests/no_such_quest.json")
     assert problem == ("No cartridge", "Check the PC")
 
 def test_broken_cartridge_gives_check_pc_message():
     problem = cartridge_problem("tests/damaged_cartridge.json")
     assert problem == ("Bad cartridge", "Check the PC")
+
+def test_missing_or_damaged_flag_posts_give_error():
+    problem = cartridge_problem("tests/no_flag_posts_cartridge.json")
+    assert problem == ("No flag posts", "Check the PC")
+
+def test_good_flag_posts_gets_through():
+    problem = cartridge_problem("tests/example_cartridge.json")
+    assert problem is None
