@@ -66,3 +66,8 @@ def test_good_flag_posts_gets_through():
 def test_empty_list_of_flag_posts_shows_error():
     problem = cartridge_problem("tests/empty_cartridge.json")
     assert problem == ("No flag posts", "Check the PC")
+
+def test_no_flag_post_step_gives_message_which_one():
+    cartridge = {"flag_posts": [{"step": "Open the repo"}, {"stpe": "Run the tests"}]}
+    broken_flag_post = find_broken_flag_post(cartridge)
+    assert broken_flag_post == 2

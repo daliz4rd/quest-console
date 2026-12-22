@@ -42,7 +42,7 @@ def find_broken_flag_post(cartridge):
         counter += 1
         if ("smaller" in flag_post and not step_is_ok(flag_post["smaller"])):
             return counter
-        elif (step_is_ok(flag_post["step"])):
+        elif ("step" in flag_post and step_is_ok(flag_post["step"])):
             continue
         return counter
 
