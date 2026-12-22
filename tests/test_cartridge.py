@@ -1,4 +1,4 @@
-from brain.cartridge import step_is_ok, split_step, read_cartridge
+from brain.cartridge import step_is_ok, split_step, read_cartridge, find_broken_flag_post
 
 def test_short_step_is_ok():
     assert step_is_ok("Open the repo") == True
@@ -31,3 +31,8 @@ def test_bottom_line_over_14_letters():
 def test_read_cartridge_gets_the_second_step():
     cartridge = read_cartridge("tests/example_cartridge.json")
     assert cartridge["flag_posts"][1]["step"] == "Run the tests"
+
+def test_finds_which_flag_post_is_broken():
+    cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Open | repo"}]}
+    broken_flag_post = find_broken_flag_post(cartridge)
+    assert broken_flag_post == 2

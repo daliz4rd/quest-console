@@ -34,3 +34,15 @@ def split_step(step):
 def read_cartridge(path):
     with open(path) as file:
         return json.load(file)
+
+def find_broken_flag_post(cartridge):
+    flag_posts = cartridge["flag_posts"]
+    counter = 0
+    for flag_post in flag_posts:
+        if(step_is_ok(flag_post["step"])):
+            counter += 1
+            continue
+        else:
+            counter += 1
+            flag_post = counter
+        return flag_post
