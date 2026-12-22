@@ -1,4 +1,4 @@
-from brain.cartridge import step_is_ok, split_step, read_cartridge, find_broken_flag_post
+from brain.cartridge import step_is_ok, split_step, read_cartridge, find_broken_flag_post, cartridge_problem
 
 def test_short_step_is_ok():
     assert step_is_ok("Open the repo") == True
@@ -46,3 +46,7 @@ def test_good_cartridge_gets_through():
     cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Save the file"}]}
     broken_flag_post = find_broken_flag_post(cartridge)
     assert broken_flag_post is None
+
+def test_problem_cartridge_gives_check_pc_message():
+    problem = cartridge_problem("tests/no_such_quest.json")
+    assert problem == ("No cartridge", "Check the PC")

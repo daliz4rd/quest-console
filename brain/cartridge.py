@@ -45,3 +45,9 @@ def find_broken_flag_post(cartridge):
         elif (step_is_ok(flag_post["step"])):
             continue
         return counter
+
+def cartridge_problem(path):
+    try:
+        read_cartridge(path)
+    except FileNotFoundError:
+        return ("No cartridge", "Check the PC")
