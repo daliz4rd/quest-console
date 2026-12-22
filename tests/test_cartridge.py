@@ -41,3 +41,8 @@ def test_finds_broken_smaller_step():
     cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Open repo", "smaller": "Do | thing"}]}
     broken_smaller = find_broken_flag_post(cartridge)
     assert broken_smaller == 2
+
+def test_good_cartridge_gets_through():
+    cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Save the file"}]}
+    broken_flag_post = find_broken_flag_post(cartridge)
+    assert broken_flag_post is None
