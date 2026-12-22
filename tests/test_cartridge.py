@@ -36,3 +36,8 @@ def test_finds_which_flag_post_is_broken():
     cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Open | repo"}]}
     broken_flag_post = find_broken_flag_post(cartridge)
     assert broken_flag_post == 2
+
+def test_finds_broken_smaller_step():
+    cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Open repo", "smaller": "Do | thing"}]}
+    broken_smaller = find_broken_flag_post(cartridge)
+    assert broken_smaller == 2
