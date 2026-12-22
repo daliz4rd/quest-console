@@ -55,3 +55,6 @@ def cartridge_problem(path):
         return("Bad cartridge", "Check the PC")
     if("flag_posts" not in cartridge or len(cartridge["flag_posts"]) == 0):
         return("No flag posts", "Check the PC")
+    broken_post = find_broken_flag_post(cartridge)
+    if (type(broken_post) == int):
+        return ("Fix post " + str(broken_post), "Check the PC")

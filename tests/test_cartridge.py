@@ -71,3 +71,7 @@ def test_no_flag_post_step_gives_message_which_one():
     cartridge = {"flag_posts": [{"step": "Open the repo"}, {"stpe": "Run the tests"}]}
     broken_flag_post = find_broken_flag_post(cartridge)
     assert broken_flag_post == 2
+
+def test_cartridge_problem_gives_the_broken_flag_post_number():
+    problem = cartridge_problem("tests/broken_post_cartridge.json")
+    assert problem == ("Fix post 2", "Check the PC")
