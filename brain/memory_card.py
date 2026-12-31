@@ -9,3 +9,8 @@ def flag_posts_cleared(memory_card):
         return 0
     cleared = memory_card["cleared"][quest_name]
     return cleared
+
+def next_flag_post(cartridge, memory_card):
+    cleared = flag_posts_cleared(memory_card)
+    next_post = cartridge["flag_posts"][cleared]
+    return next_post
