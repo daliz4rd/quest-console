@@ -1,0 +1,5 @@
+{
+  "loaded": "lizard-drop",
+  "cleared": {"quest-console": 3, "lizard-drop": 1},
+  "next": {"quest-console": "Make it pass", "lizard-drop": "Run the tests"}
+}

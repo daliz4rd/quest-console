@@ -1,4 +1,4 @@
-from brain.memory_card import flag_posts_cleared, next_flag_post
+from brain.memory_card import flag_posts_cleared, next_flag_post, read_memory_card
 
 
 def test_memory_card_holds_quest_loaded_and_how_many_cleared():
@@ -20,3 +20,7 @@ def test_finished_quest():
     memory_card = {"loaded": "lizard-drop", "cleared": {"quest-console": 3, "lizard-drop": 2}}
     cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Run the tests"}]}
     assert next_flag_post(cartridge, memory_card) == None
+
+def test_memory_card_reads_correctly():
+    memory_card = read_memory_card("tests/example_saves.json")
+    assert memory_card["loaded"] == "lizard-drop"
