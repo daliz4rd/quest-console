@@ -12,5 +12,8 @@ def flag_posts_cleared(memory_card):
 
 def next_flag_post(cartridge, memory_card):
     cleared = flag_posts_cleared(memory_card)
-    next_post = cartridge["flag_posts"][cleared]
-    return next_post
+    if (len(cartridge["flag_posts"]) == cleared):
+        return None
+    else:
+        next_post = cartridge["flag_posts"][cleared]
+        return next_post

@@ -19,4 +19,4 @@ def test_scout_knows_what_next_flag_post_says():
 def test_finished_quest():
     memory_card = {"loaded": "lizard-drop", "cleared": {"quest-console": 3, "lizard-drop": 2}}
     cartridge = {"flag_posts": [{"step": "Open the repo"}, {"step": "Run the tests"}]}
-    
+    assert next_flag_post(cartridge, memory_card) == None
